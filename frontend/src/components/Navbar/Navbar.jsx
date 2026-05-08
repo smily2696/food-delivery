@@ -1,44 +1,84 @@
-import React, { useState } from "react";
-import "./Navbar.css";
+import React, { useContext, useState } from "react";
 import { assets } from "../../assets/assets/assets";
-const Navbar = () => {
+import { Link, useNavigate } from "react-router-dom";
+import "./Navbar.css";
+import { StoreContext } from "../../context/StoreContext";
+const Navbar = ({ setShowLogin }) => {
   const [menu, setMenu] = useState("home");
+  const { getTotalCartAmount, token, setToken } = useContext(StoreContext);
+  const navigate = useNavigate();
+  const logout = () => {
+    localStorage.removeItem("token");
+    setToken("");
+    navigate("/");
+  };
+
   return (
     <div className="navbar">
-      <img src={assets.logo} className="logo" />
+      <Link to="/">
+        <img src={assets.logo} alt="logo" className="logo" />
+      </Link>
       <ul className="navbar-menu">
-        <li
+        <Link
+          to="/"
           onClick={() => setMenu("home")}
           className={menu === "home" ? "active" : ""}
         >
           home
-        </li>
-        <li
+        </Link>
+
+        <a
+          href="#explore-menu"
           onClick={() => setMenu("menu")}
           className={menu === "menu" ? "active" : ""}
         >
           menu
-        </li>
-        <li
+        </a>
+
+        <a
+          href="#app-download"
           onClick={() => setMenu("mobile-app")}
           className={menu === "mobile-app" ? "active" : ""}
         >
           mobile-app
-        </li>
-        <li
+        </a>
+
+        <a
+          href="#footer"
           onClick={() => setMenu("contact-us")}
           className={menu === "contact-us" ? "active" : ""}
         >
           contact-us
-        </li>
+        </a>
       </ul>
       <div className="navbar-right">
         <img src={assets.search_icon} />
         <div className="navbar-search-icon">
-          <img src={assets.basket_icon} />
-          <div className="dot"></div>
+          <Link to="/cart">
+            <img to="/cart" src={assets.basket_icon} />
+          </Link>
+          <div className={getTotalCartAmount() === 0 ? "" : "dot"}></div>
         </div>
-        <button>sign in</button>
+        {!token ? (
+          <button onClick={() => setShowLogin(true)}>sign in</button>
+        ) : (
+          <>
+            <div className="navbar-profile">
+              <img src={assets.profile_icon} />
+              <ul className="navbar-profile-dropdown">
+                <li onClick={() => navigate("/myorders")}>
+                  <img src={assets.bag_icon} />
+                  <p>Orders</p>
+                </li>
+                <hr />
+                <li>
+                  <img src={assets.logout_icon} />
+                  <p onClick={logout}>Logout</p>
+                </li>
+              </ul>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

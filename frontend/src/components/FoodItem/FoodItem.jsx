@@ -1,25 +1,33 @@
 import React, { useContext, useState } from "react";
-import { assets } from "../../assets/assets/assets";
 import "./FoodItem.css";
+import { assets } from "../../assets/assets/assets";
 import { StoreContext } from "../../context/StoreContext";
 const FoodItem = ({ id, name, price, description, image }) => {
   //   const [itemCount, setItemCount] = useState(0);
-  const { addToCart, removeCart, cartItems } = useContext(StoreContext);
+  const { addToCart, removeFromCart, cartItems, url } =
+    useContext(StoreContext);
   return (
     <div className="food-item">
       <div className="food-item-img-container">
-        <img src={image} alt="" className="food-item-image" />
+        <img
+          className="food-item-image"
+          src={url + "/images/" + image}
+          alt={name}
+        />
         {!cartItems[id] ? (
           <img
             className="add"
-            onClick={() => addToCart(id)}
             src={assets.add_icon_white}
+            onClick={() => addToCart(id)}
           />
         ) : (
           <div className="food-item-counter">
-            <img src={assets.remove_icon_red} onClick={() => removeCart(id)} />
+            <img
+              src={assets.remove_icon_red}
+              onClick={() => removeFromCart(id)}
+            />
             <p>{cartItems[id]}</p>
-            <img onClick={() => addToCart(id)} src={assets.add_icon_green} />
+            <img src={assets.add_icon_green} onClick={() => addToCart(id)} />
           </div>
         )}
       </div>
@@ -28,8 +36,8 @@ const FoodItem = ({ id, name, price, description, image }) => {
           <p>{name}</p>
           <img src={assets.rating_starts} />
         </div>
-        <p className="food-item-description">{description}</p>
-        <p className="food-item-price">{price}</p>
+        <p className="food-item-desc">{description}</p>
+        <p className="food-item-price">${price}</p>
       </div>
     </div>
   );

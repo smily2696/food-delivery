@@ -6,9 +6,8 @@ const Header = () => {
       <div className="header-contents">
         <h2>Order your favorite food here</h2>
         <p>
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Doloremque
-          consectetur corrupti quia id aliquid quae iste accusantium minima a
-          voluptatem?
+          choose from diverse menu featuring a delectable array of dishes
+          crafted with the finest ingredients and culinary expertise{" "}
         </p>
         <button>View Menu</button>
       </div>
